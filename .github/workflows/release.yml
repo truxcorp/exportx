@@ -33,6 +33,7 @@ jobs:
           name: release-linux
           path: dist/*
           if-no-files-found: error
+          retention-days: 1  # only hands the files to the publish job; the release holds them
   macos:
     runs-on: macos-15               # Apple Silicon (arm64), GitHub-hosted
     environment: release
@@ -52,6 +53,7 @@ jobs:
           name: release-macos
           path: dist/*
           if-no-files-found: error
+          retention-days: 1  # only hands the files to the publish job; the release holds them
   publish:
     needs: [linux, macos]
     runs-on: ${{ fromJSON(vars.RUNNER_LABELS || '"ubuntu-26.04"') }}
