@@ -33,6 +33,7 @@ jobs:
             target/box/release/bundle/appimage/*.AppImage
             target/box/release/bundle/deb/*.deb
           if-no-files-found: error
+          retention-days: 7  # builds count toward the 500 MB of Actions storage
   macos:
     if: github.event_name == 'workflow_dispatch' && inputs.macos
     runs-on: macos-15               # Apple Silicon (arm64), GitHub-hosted
@@ -47,3 +48,4 @@ jobs:
           name: exportx-macos-arm64
           path: target/release/bundle/dmg/*.dmg
           if-no-files-found: error
+          retention-days: 7  # builds count toward the 500 MB of Actions storage
